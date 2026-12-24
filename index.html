@@ -207,7 +207,7 @@ details.act .body{font-weight:700;white-space:pre-wrap;padding-bottom:14px}
  <!-- ===== الفيديوهات ===== -->
  <section id="view-videos" class="hidden">
   <div class="hero"><h1 style="font-size:42px">فيديوهات <span class="hl">الشرح</span> 🎬</h1>
-  <p>اضغط أي فيديو فيشتغل هنا في نفس الشاشة</p>
+  <p>فيديوهات كل فصل أجزاء متسلسلة: شاهد الجزء الأول ثم الثاني وهكذا حتى تكمل الفصل، ثم انتقل للفصل التالي</p>
    <div class="sections">
     <button class="secbtn on" id="vbtn-sci" onclick="setSection('scientific')">🔬 القسم العلمي</button>
     <button class="secbtn" id="vbtn-lit" onclick="setSection('literary')">📚 القسم الأدبي</button>
@@ -223,7 +223,7 @@ details.act .body{font-weight:700;white-space:pre-wrap;padding-bottom:14px}
   <div class="crumbs" id="crumbs"></div>
   <h1 id="l-title"></h1>
   <div class="quick">
-   <button class="qbtn teal" onclick="document.getElementById('video-card').scrollIntoView({behavior:'smooth'})">▶ شاهد الفيديو</button>
+   <button class="qbtn teal" onclick="document.getElementById('video-card').scrollIntoView({behavior:'smooth'})">▶ فيديوهات الفصل</button>
    <button class="qbtn yel" onclick="document.getElementById('bigquiz').scrollIntoView({behavior:'smooth'})">⚡ اختبر نفسك</button>
    <span class="pill" id="l-stars" style="align-self:center">☆☆☆</span>
   </div>
@@ -493,13 +493,18 @@ function renderVideos(){
  const groups=VIDEOS[section]||[];
  let html="";
  groups.forEach(g=>{
-  html+='<div class="unit"><div class="unithead"><h2>'+esc(g.chapter)+'</h2><span class="cnt">'+g.lessons.length+' فيديو</span></div><div style="padding:16px">';
+  html+='<div class="unit" id="vgroup-'+esc(chapterOf(g.chapter)||"")+'"><div class="unithead"><h2>'+esc(g.chapter)+'</h2><span class="cnt">'+g.lessons.length+' أجزاء بالترتيب</span></div><div style="padding:16px">';
   g.lessons.forEach(v=>{
    html+='<button class="listrow" onclick="playIn(\'video-player\',\''+v.id+'\',\''+esc(g.chapter+" — "+v.title)+'\')"><span class="n">▶</span>'+esc(v.title)+'<span class="st">🎬</span></button>';
   });
   html+="</div></div>";
  });
  document.getElementById("videos-list").innerHTML=html;
+}
+function goChapterVideos(ch){
+ go("videos");
+ const el=document.getElementById("vgroup-"+ch);
+ if(el)setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"start"}),60);
 }
 function isCodeLine(line){
  const t=line.trim();if(!t)return false;
@@ -545,16 +550,20 @@ function openLesson(id){
   const src=/^https?:\/\//i.test(p)?p:IMG_BASE+encodeURI(p.startsWith("/")?p:"/"+p);
   return '<img class="lessonimg" loading="lazy" alt="صورة توضيحية للدرس" src="'+esc(src)+'" onerror="this.style.display=\'none\'">';
  }).join("");
- /* الفيديو: فيديو الدرس نفسه إن وجد، وإلا فيديوهات فصله */
+ /* الفيديو: فيديو الدرس نفسه فقط إن ربطته المعلمة بهذا الدرس.
+    فيديوهات الفصول أجزاء متسلسلة للفصل كله وليست مقسمة على الدروس،
+    فلا نعرض أزرارها داخل الدرس حتى لا يفتح الطالب جزءاً بعيداً عن شرحه،
+    بل زر واحد يأخذه لفيديوهات فصله بالترتيب من الجزء الأول. */
  const vid=ytId(l.videoUrl);
  const vbox=document.getElementById("l-video");
  if(vid){vbox.innerHTML=embedHtml(vid,cleanTitle(l.title))}
  else{
   const vids=chapterVideos(section,ch);
   if(vids.length){
-   vbox.innerHTML='<div id="l-player"><div class="video"><div><div class="vt">🎬 فيديوهات الفصل '+esc(ch)+'</div><div class="vs">اختر فيديو فيشتغل هنا مباشرة</div></div></div></div>'+
-    '<div class="vbtns">'+vids.map(v=>'<button class="vbtn" onclick="playIn(\'l-player\',\''+v.id+'\',\''+esc(v.title)+'\',this)">▶ '+esc(v.title)+"</button>").join("")+"</div>";
-  }else vbox.innerHTML='<p style="font-size:20px;font-weight:800">لا يوجد فيديو مربوط بهذا الدرس بعد، والشرح المكتوب بالأسفل كامل.</p>';
+   vbox.innerHTML='<div class="video"><div><div class="vt">🎬 فيديوهات الفصل '+esc(ch)+' أجزاء متسلسلة</div>'+
+    '<div class="vs">شرح الفصل مقسم على '+vids.length+' أجزاء تُشاهد بالترتيب: الجزء الأول ثم الثاني وهكذا، وليست فيديو منفصلاً لكل درس</div>'+
+    '<button class="qbtn yel" style="margin-top:14px;font-size:21px" onclick="goChapterVideos(\''+esc(ch)+'\')">▶ شاهد فيديوهات الفصل بالترتيب</button></div></div>';
+  }else vbox.innerHTML='<p style="font-size:20px;font-weight:800">لا يوجد فيديو لهذا الفصل بعد، والشرح المكتوب بالأسفل كامل.</p>';
  }
  updateDoneBtn();
  show("view-lesson");
