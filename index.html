@@ -34,10 +34,6 @@ h1 .hl{color:var(--teal-d);border-bottom:7px solid var(--yellow);border-radius:4
 .progress .row{display:flex;justify-content:space-between;font-weight:900;font-size:17px}
 .bar{height:18px;background:#dfeaf2;border-radius:999px;overflow:hidden;margin-top:6px;border:2px solid var(--line)}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),#19c3ac);border-radius:999px;transition:width .6s}
-.guide{display:flex;gap:12px;align-items:center;max-width:640px;margin:14px auto;text-align:right}
-.guide .face{width:74px;height:74px;flex:0 0 74px;background:var(--navy);border-radius:50%;display:grid;place-items:center;font-size:42px;border:4px solid var(--yellow)}
-.bubble{background:#fff;border:3px solid var(--navy);border-radius:18px;padding:10px 16px;font-weight:800;font-size:18px;position:relative}
-.bubble:before{content:"";position:absolute;right:-14px;top:50%;margin-top:-8px;border:8px solid transparent;border-left-color:var(--navy);border-right:0}
 .unit{background:var(--card);border:2px solid var(--line);border-radius:26px;margin:26px 0;overflow:hidden;box-shadow:0 8px 24px rgba(16,35,59,.08)}
 .unithead{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .uchip{background:var(--teal);color:#fff;font-weight:900;border-radius:12px;padding:4px 16px;transform:rotate(-2deg);font-size:17px;box-shadow:0 4px 0 rgba(0,0,0,.3)}
@@ -120,7 +116,6 @@ nav.bottom button.on{color:var(--teal-d);background:#e8f6f3}
 .toast.show{opacity:1;transform:translateX(-50%)}
 footer{text-align:center;color:var(--muted);font-weight:800;font-size:16px;padding:10px}
 
-.notice{background:#fff6da;border:3px dashed #c98f00;border-radius:16px;padding:12px 18px;font-weight:900;font-size:17px;margin:14px auto;max-width:760px;text-align:center;color:var(--navy)}
 .loading,.errbox{text-align:center;padding:50px 18px}
 .loading .spin{font-size:56px;display:block;animation:bnc 1s infinite alternate}
 @keyframes bnc{from{transform:translateY(0)}to{transform:translateY(-14px)}}
@@ -170,13 +165,12 @@ details.act .body{font-weight:700;white-space:pre-wrap;padding-bottom:14px}
 </div></header>
 
 <main>
- <div class="notice">👀 نسخة عرض للطالب فقط — الدروس والفيديوهات والمذكرات تأتي مباشرة من المنصة الأصلية، والإضافة والتعديل والنشر من المنصة الأصلية ولوحة المعلم فيها.</div>
 
- <div id="view-loading" class="loading"><span class="spin">🗺️</span><h2 style="font-size:28px">جارٍ تحميل دروسك الحقيقية…</h2></div>
+ <div id="view-loading" class="loading"><span class="spin">🗺️</span><h2 style="font-size:28px">جارٍ التحميل…</h2></div>
  <div id="view-error" class="errbox hidden">
   <div style="font-size:54px">📡</div>
   <h2>تعذّر تحميل الدروس</h2>
-  <p>يبدو أنه لا يوجد اتصال بالإنترنت الآن. الدروس تأتي مباشرة من منصتك، فلا نعرض أي بيانات وهمية.</p>
+  <p>لا يوجد اتصال بالإنترنت الآن.</p>
   <button class="qbtn teal" style="font-size:22px;padding:14px 36px" onclick="loadData()">🔁 إعادة المحاولة</button>
  </div>
 
@@ -185,7 +179,6 @@ details.act .body{font-weight:700;white-space:pre-wrap;padding-bottom:14px}
   <div class="hero">
    <span class="badge">الصف الثالث الثانوي</span>
    <h1>خريطة <span class="hl">الدروس</span> 🗺️</h1>
-   <p>كل درس محطة في الطريق: شاهد الفيديو، اقرأ الشرح، واجمع النجوم حتى تصل إلى الكأس.</p>
    <div class="sections">
     <button class="secbtn on" id="btn-sci" onclick="setSection('scientific')">🔬 القسم العلمي<small id="cnt-sci">دروس Visual Basic والدوال</small></button>
     <button class="secbtn" id="btn-lit" onclick="setSection('literary')">📚 القسم الأدبي<small id="cnt-lit">الوسائط المتعددة وغيرها</small></button>
@@ -196,9 +189,6 @@ details.act .body{font-weight:700;white-space:pre-wrap;padding-bottom:14px}
    <div class="progress">
     <div class="row"><span id="prog-label">تقدمك</span><span id="prog-num">0 من 0</span></div>
     <div class="bar"><i id="prog-bar"></i></div>
-   </div>
-   <div class="guide"><div class="face">🧑‍🏫</div>
-    <div class="bubble" id="guide-text">أهلاً بك!</div>
    </div>
   </div>
   <div id="map"></div>
@@ -280,7 +270,6 @@ details.act .body{font-weight:700;white-space:pre-wrap;padding-bottom:14px}
  </section>
 </main>
 
-<footer>منصة تقنية المعلومات — ذاكر كأنك تلعب 🎮<br>نسخة عرض للطالب — الإضافة والتعديل من المنصة الأصلية</footer>
 
 <nav class="bottom">
  <button id="nav-map" class="on" onclick="go('map')"><span class="ic">🗺️</span>الخريطة</button>
@@ -470,9 +459,6 @@ function renderMap(){
  document.getElementById("prog-label").textContent="تقدمك في "+SEC_NAME[section];
  document.getElementById("prog-num").textContent=done+" من "+all+" محطة";
  document.getElementById("prog-bar").style.width=(all?Math.round(done/all*100):0)+"%";
- document.getElementById("guide-text").textContent=done===0?
-  "أهلاً بك في "+SEC_NAME[section]+"! عندك "+all+" محطة. ابدأ من «ابدأ هنا» وامشِ في الطريق محطة محطة حتى الكأس 🏆":
-  "أحسنت! أنجزت "+done+" من "+all+" محطة في "+SEC_NAME[section]+". كمّل الطريق إلى الكأس 🏆";
  document.getElementById("cnt-sci").textContent=allLessons("scientific").length+" درساً منشوراً";
  document.getElementById("cnt-lit").textContent=allLessons("literary").length+" درساً منشوراً";
  renderPoints();
