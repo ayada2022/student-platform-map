@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منصة تقنية المعلومات — خريطة الدروس (نسخة جانبية مرتبطة)</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--navy:#10233b;--teal:#009b8a;--teal-d:#007a6c;--yellow:#ffc233;--ink:#10233b;--muted:#3d5269;--card:#fff;--line:#cfdde8}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);font-size:19px;line-height:1.7;
+ background:#edf3f8 radial-gradient(#cfdde8 1.6px,transparent 1.7px);background-size:26px 26px;padding-bottom:96px}
+button{font-family:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.hwrap{max-width:1050px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.logo{width:48px;height:48px;flex:0 0 48px;background:var(--yellow);border-radius:14px;display:grid;place-items:center;font-size:28px;box-shadow:0 4px 0 #c98f00}
+.htitle{font-weight:900;font-size:21px;line-height:1.25}
+.hsub{font-size:14px;color:#cfe3f2;font-weight:700}
+.hsp{flex:1}
+.points{background:#fff;color:var(--navy);font-weight:900;border-radius:999px;padding:6px 16px;font-size:18px;box-shadow:0 4px 0 rgba(0,0,0,.25);white-space:nowrap}
+main{max-width:1050px;margin:auto;padding:18px 14px 30px}
+.hero{text-align:center;padding:14px 6px 4px}
+.badge{display:inline-block;background:var(--teal);color:#fff;font-weight:900;border-radius:999px;padding:3px 18px;font-size:16px;box-shadow:0 4px 0 var(--teal-d)}
+h1{font-size:clamp(38px,8vw,54px);margin:10px 0 2px;font-weight:900;color:var(--navy);line-height:1.25}
+h1 .hl{color:var(--teal-d);border-bottom:7px solid var(--yellow);border-radius:4px}
+.hero p{font-size:20px;font-weight:700;color:var(--muted);margin:10px auto;max-width:640px}
+.sections{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:640px;margin:18px auto 6px}
+.secbtn{border:3px solid var(--navy);background:#fff;color:var(--navy);border-radius:18px;padding:16px 8px;font-size:24px;font-weight:900;box-shadow:0 6px 0 var(--navy);min-height:76px}
+.secbtn small{display:block;font-size:15px;font-weight:800;color:var(--muted)}
+.secbtn.on{background:var(--teal);border-color:var(--teal-d);color:#fff;box-shadow:0 6px 0 var(--teal-d)}
+.secbtn.on small{color:#e6fff9}
+.secbtn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--navy)}
+.progress{max-width:640px;margin:18px auto;background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 18px;text-align:right}
+.progress .row{display:flex;justify-content:space-between;font-weight:900;font-size:17px}
+.bar{height:18px;background:#dfeaf2;border-radius:999px;overflow:hidden;margin-top:6px;border:2px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),#19c3ac);border-radius:999px;transition:width .6s}
+.guide{display:flex;gap:12px;align-items:center;max-width:640px;margin:14px auto;text-align:right}
+.guide .face{width:74px;height:74px;flex:0 0 74px;background:var(--navy);border-radius:50%;display:grid;place-items:center;font-size:42px;border:4px solid var(--yellow)}
+.bubble{background:#fff;border:3px solid var(--navy);border-radius:18px;padding:10px 16px;font-weight:800;font-size:18px;position:relative}
+.bubble:before{content:"";position:absolute;right:-14px;top:50%;margin-top:-8px;border:8px solid transparent;border-left-color:var(--navy);border-right:0}
+.unit{background:var(--card);border:2px solid var(--line);border-radius:26px;margin:26px 0;overflow:hidden;box-shadow:0 8px 24px rgba(16,35,59,.08)}
+.unithead{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.uchip{background:var(--teal);color:#fff;font-weight:900;border-radius:12px;padding:4px 16px;transform:rotate(-2deg);font-size:17px;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.unit:nth-child(even) .uchip{background:var(--yellow);color:var(--navy)}
+.unithead h2{margin:0;font-size:27px;font-weight:900}
+.unithead .cnt{margin-inline-start:auto;color:#cfe3f2;font-weight:800;font-size:16px}
+.map{position:relative;padding:34px 10px 40px;background:radial-gradient(#e2edf5 1.6px,transparent 1.7px);background-size:24px 24px}
+.station{position:relative;width:190px;margin:0 auto 8px;text-align:center;z-index:2}
+.station.r{transform:translateX(88px)} .station.l{transform:translateX(-88px)}
+@media(max-width:560px){.station.r{transform:translateX(58px)}.station.l{transform:translateX(-58px)}.station{width:168px}}
+.connector{width:14px;height:52px;margin:-4px auto;background:repeating-linear-gradient(180deg,#b9cede 0 10px,transparent 10px 20px);border-radius:8px;position:relative;z-index:1}
+.connector.r{transform:translateX(44px) rotate(38deg)} .connector.l{transform:translateX(-44px) rotate(-38deg)}
+@media(max-width:560px){.connector.r{transform:translateX(29px) rotate(32deg)}.connector.l{transform:translateX(-29px) rotate(-32deg)}}
+.node{width:82px;height:82px;border-radius:50%;border:5px solid #fff;margin:auto;display:grid;place-items:center;
+ font-size:34px;font-weight:900;color:#fff;background:var(--teal);box-shadow:0 7px 0 var(--teal-d),0 12px 20px rgba(16,35,59,.2);position:relative}
+.node:active{transform:translateY(4px);box-shadow:0 3px 0 var(--teal-d)}
+.node.challenge{background:var(--yellow);color:var(--navy);box-shadow:0 7px 0 #c98f00,0 12px 20px rgba(16,35,59,.2)}
+.node.done{background:#22b573;box-shadow:0 7px 0 #178a55,0 12px 20px rgba(16,35,59,.2)}
+.node .tick{position:absolute;top:-10px;inset-inline-start:-10px;background:#22b573;color:#fff;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:20px;border:3px solid #fff}
+.tag{display:inline-block;font-weight:900;font-size:15px;border-radius:999px;padding:1px 14px;margin-bottom:6px;background:#e8f6f3;color:var(--teal-d);border:2px solid var(--teal)}
+.tag.start{background:var(--teal);color:#fff}
+.tag.ch{background:#fff3cf;color:#8a5d00;border-color:var(--yellow)}
+.sname{display:block;width:100%;margin-top:10px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:7px 8px;
+ font-size:17px;font-weight:900;color:var(--navy);line-height:1.45;box-shadow:0 4px 0 var(--line)}
+.sstars{font-size:19px;letter-spacing:3px;min-height:28px;color:#c98f00}
+.finish{text-align:center;font-size:22px;font-weight:900;color:var(--navy);padding:6px 0 2px}
+.finish .cup{font-size:54px;display:block}
+.hidden{display:none!important}
+.crumbs{font-size:16px;font-weight:800;color:var(--muted);margin:4px 0}
+.crumbs b{color:var(--teal-d)}
+.back{background:#fff;border:3px solid var(--navy);color:var(--navy);border-radius:14px;font-size:18px;font-weight:900;padding:8px 20px;box-shadow:0 5px 0 var(--navy);min-height:52px}
+.lesson h1{font-size:clamp(32px,7vw,46px);text-align:right}
+.quick{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.qbtn{border:0;border-radius:14px;padding:12px 24px;font-size:19px;font-weight:900;min-height:58px}
+.qbtn.teal{background:var(--teal);color:#fff;box-shadow:0 6px 0 var(--teal-d)}
+.qbtn.yel{background:var(--yellow);color:var(--navy);box-shadow:0 6px 0 #c98f00}
+.qbtn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:20px;margin:18px 0;box-shadow:0 8px 24px rgba(16,35,59,.07)}
+.card h2{margin:0 0 12px;font-size:28px;font-weight:900}
+.video{aspect-ratio:16/9;border-radius:18px;background:linear-gradient(145deg,#16324f,#0b1c30);display:grid;place-items:center;color:#fff;text-align:center;padding:20px;border:3px solid var(--navy)}
+.play{width:92px;height:92px;border-radius:50%;background:var(--yellow);border:0;font-size:40px;color:var(--navy);box-shadow:0 8px 0 #c98f00;display:grid;place-items:center;margin:0 auto 10px}
+.play:active{transform:translateY(5px);box-shadow:0 3px 0 #c98f00}
+.video .vt{font-size:22px;font-weight:900}
+.video .vs{font-size:16px;color:#cfe3f2;font-weight:700}
+.keys{margin:0;padding-inline-start:26px;font-weight:700}
+.keys li{margin:8px 0}
+.keys li::marker{color:var(--teal-d);font-weight:900}
+.bigquiz{background:linear-gradient(180deg,#fff6da,#fff);border:3px solid var(--yellow);border-radius:24px;padding:22px;margin:20px 0;position:relative;box-shadow:0 8px 24px rgba(201,143,0,.15)}
+.bigquiz .mission{position:absolute;top:-16px;inset-inline-start:20px;background:var(--yellow);color:var(--navy);font-weight:900;border-radius:999px;padding:2px 18px;font-size:16px}
+.bigquiz h2{font-size:34px;margin:8px 0 4px;font-weight:900}
+.bigquiz .bolt{float:inline-start;width:76px;height:76px;background:var(--yellow);border-radius:20px;display:grid;place-items:center;font-size:44px;margin-inline-end:16px;box-shadow:0 6px 0 #c98f00}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.pill{background:#fff;border:2px solid var(--yellow);border-radius:999px;padding:2px 16px;font-weight:900;font-size:16px}
+.quizbox{background:#fff;border:3px solid var(--navy);border-radius:22px;padding:20px;margin:18px 0}
+.qmeta{display:flex;justify-content:space-between;font-weight:900;color:var(--muted);font-size:16px;flex-wrap:wrap;gap:8px}
+.qtext{font-size:24px;font-weight:900;margin:12px 0;line-height:1.6}
+.opt{display:block;width:100%;text-align:right;background:#f4f9fc;border:3px solid var(--line);border-radius:16px;padding:14px 18px;
+ font-size:20px;font-weight:800;color:var(--navy);margin:10px 0;min-height:62px;box-shadow:0 4px 0 var(--line)}
+.opt:active{transform:translateY(3px)}
+.opt.good{background:#e2f7ec;border-color:#22b573;box-shadow:0 4px 0 #22b573}
+.opt.bad{background:#fde8e8;border-color:#e05252;box-shadow:0 4px 0 #e05252}
+.opt:disabled{opacity:1;color:var(--navy)}
+.feedback{border-radius:16px;padding:12px 18px;font-weight:900;font-size:19px;margin:14px 0;display:none}
+.feedback.good{display:block;background:#e2f7ec;border:2px solid #22b573}
+.feedback.bad{display:block;background:#fde8e8;border:2px solid #e05252}
+.result{text-align:center}
+.result .stars{font-size:56px;letter-spacing:8px;color:#c98f00}
+.listrow{display:flex;align-items:center;gap:14px;width:100%;text-align:right;background:#fff;border:2px solid var(--line);
+ border-radius:18px;padding:14px 18px;margin:10px 0;font-size:20px;font-weight:900;color:var(--navy);box-shadow:0 4px 0 var(--line);min-height:68px}
+.listrow .n{width:46px;height:46px;flex:0 0 46px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:20px}
+.listrow .n.ch{background:var(--yellow);color:var(--navy)}
+.listrow .st{margin-inline-start:auto;color:#c98f00;font-size:17px;white-space:nowrap}
+.note{background:#fff6da;border:2px dashed #c98f00;border-radius:16px;padding:12px 18px;font-weight:800;font-size:17px;margin:16px 0}
+nav.bottom{position:fixed;bottom:0;left:0;right:0;z-index:50;background:#fff;border-top:3px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr)}
+nav.bottom button{background:none;border:0;padding:8px 2px 10px;font-size:15px;font-weight:900;color:var(--muted);min-height:68px}
+nav.bottom button .ic{display:block;font-size:27px;line-height:1.2}
+nav.bottom button.on{color:var(--teal-d);background:#e8f6f3}
+.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;
+ font-weight:900;font-size:18px;border-radius:16px;padding:12px 24px;opacity:0;pointer-events:none;transition:.3s;z-index:99;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+footer{text-align:center;color:var(--muted);font-weight:800;font-size:16px;padding:10px}
+
+.notice{background:#fff6da;border:3px dashed #c98f00;border-radius:16px;padding:12px 18px;font-weight:900;font-size:17px;margin:14px auto;max-width:760px;text-align:center;color:var(--navy)}
+.loading,.errbox{text-align:center;padding:50px 18px}
+.loading .spin{font-size:56px;display:block;animation:bnc 1s infinite alternate}
+@keyframes bnc{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+.errbox{background:#fff;border:3px solid #e05252;border-radius:22px;max-width:640px;margin:30px auto}
+.errbox h2{font-size:30px;margin:6px 0}
+.errbox p{font-size:20px;font-weight:800;color:var(--muted)}
+.vframe{aspect-ratio:16/9;width:100%;border:3px solid var(--navy);border-radius:18px;background:#000}
+.vbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.vbtn{border:3px solid var(--teal-d);background:#e8f6f3;color:var(--navy);border-radius:14px;padding:10px 18px;font-size:18px;font-weight:900;min-height:56px;box-shadow:0 4px 0 var(--teal-d)}
+.vbtn.on{background:var(--teal);color:#fff}
+.vbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--teal-d)}
+.content p{font-size:20px;font-weight:700;margin:10px 0}
+.content .subhead{font-size:23px;font-weight:900;color:var(--navy);margin:20px 0 6px;border-inline-start:6px solid var(--yellow);padding-inline-start:12px}
+.code{direction:ltr;text-align:left;background:#10233b;color:#fff;border:3px solid var(--navy);border-radius:14px;padding:14px 18px;margin:14px 0;font-family:Consolas,Menlo,monospace;font-size:18px;font-weight:700;line-height:1.8;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+.lessonimg{width:100%;border-radius:18px;border:2px solid var(--line);margin:12px 0;background:#fff}
+.biglink{display:flex;align-items:center;gap:16px;text-decoration:none;background:#fff;border:3px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;color:var(--navy);box-shadow:0 5px 0 var(--line)}
+.biglink .ic{width:70px;height:70px;flex:0 0 70px;border-radius:18px;display:grid;place-items:center;font-size:38px;background:#e8f6f3}
+.biglink.yel{border-color:var(--yellow);background:linear-gradient(180deg,#fff6da,#fff);box-shadow:0 5px 0 var(--yellow)}
+.biglink.yel .ic{background:var(--yellow)}
+.biglink b{font-size:24px;display:block;line-height:1.4}
+.biglink span{font-size:17px;font-weight:800;color:var(--muted)}
+.biglink .arr{margin-inline-start:auto;font-size:30px;font-weight:900;color:var(--teal-d)}
+.notif{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px 20px;margin:12px 0}
+.notif b{font-size:21px}
+.notif p{margin:4px 0;font-weight:700;color:var(--muted)}
+.notif a{color:var(--teal-d);font-weight:900;font-size:18px}
+.donebtn{width:100%;border:0;border-radius:18px;padding:18px;font-size:24px;font-weight:900;min-height:72px;background:#22b573;color:#fff;box-shadow:0 7px 0 #178a55;margin:6px 0 18px}
+.donebtn:active{transform:translateY(4px);box-shadow:0 3px 0 #178a55}
+.donebtn.isdone{background:#e2f7ec;color:#0d6b3f;border:3px solid #22b573;box-shadow:0 5px 0 #22b573}
+.searchbox{max-width:640px;margin:16px auto 4px;text-align:right}
+.searchbox label{font-weight:900;font-size:18px;display:block;margin-bottom:6px}
+.searchbox input{width:100%;font-family:inherit;font-size:21px;font-weight:800;color:var(--navy);background:#fff;border:3px solid var(--navy);border-radius:16px;padding:14px 18px;min-height:62px;box-shadow:0 5px 0 var(--navy)}
+.searchbox input:focus{outline:4px solid var(--yellow)}
+details.act{background:#fff;border:2px solid var(--line);border-radius:18px;padding:6px 18px;margin:12px 0;box-shadow:0 4px 0 var(--line)}
+details.act summary{font-size:21px;font-weight:900;color:var(--navy);cursor:pointer;padding:12px 0;min-height:56px}
+details.act .body{font-weight:700;white-space:pre-wrap;padding-bottom:14px}
+.actsec{font-size:26px;font-weight:900;margin:24px 0 4px}
+</style>
+</head>
+<body>
+
+<header><div class="hwrap">
+ <div class="logo">🖥️</div>
+ <div><div class="htitle">منصة تقنية المعلومات</div><div class="hsub">مدرسة ثانوية صلاح الدين الأيوبي — جالو</div></div>
+ <div class="hsp"></div>
+ <div class="points" id="points">⭐ 0 نقطة</div>
+</div></header>
+
+<main>
+ <div class="notice">👀 نسخة عرض للطالب فقط — الدروس والفيديوهات والمذكرات تأتي مباشرة من المنصة الأصلية، والإضافة والتعديل والنشر من المنصة الأصلية ولوحة المعلم فيها.</div>
+
+ <div id="view-loading" class="loading"><span class="spin">🗺️</span><h2 style="font-size:28px">جارٍ تحميل دروسك الحقيقية…</h2></div>
+ <div id="view-error" class="errbox hidden">
+  <div style="font-size:54px">📡</div>
+  <h2>تعذّر تحميل الدروس</h2>
+  <p>يبدو أنه لا يوجد اتصال بالإنترنت الآن. الدروس تأتي مباشرة من منصتك، فلا نعرض أي بيانات وهمية.</p>
+  <button class="qbtn teal" style="font-size:22px;padding:14px 36px" onclick="loadData()">🔁 إعادة المحاولة</button>
+ </div>
+
+ <!-- ===== الخريطة ===== -->
+ <section id="view-map" class="hidden">
+  <div class="hero">
+   <span class="badge">الصف الثالث الثانوي</span>
+   <h1>خريطة <span class="hl">الدروس</span> 🗺️</h1>
+   <p>كل درس محطة في الطريق: شاهد الفيديو، اقرأ الشرح، واجمع النجوم حتى تصل إلى الكأس.</p>
+   <div class="sections">
+    <button class="secbtn on" id="btn-sci" onclick="setSection('scientific')">🔬 القسم العلمي<small id="cnt-sci">دروس Visual Basic والدوال</small></button>
+    <button class="secbtn" id="btn-lit" onclick="setSection('literary')">📚 القسم الأدبي<small id="cnt-lit">الوسائط المتعددة وغيرها</small></button>
+   </div>
+   <div class="searchbox"><label for="search">🔍 ابحث عن درس باسمه</label>
+   <input id="search" type="search" placeholder="اكتب كلمة من اسم الدرس…" oninput="searchLessons(this.value)">
+   <div id="search-results"></div></div>
+   <div class="progress">
+    <div class="row"><span id="prog-label">تقدمك</span><span id="prog-num">0 من 0</span></div>
+    <div class="bar"><i id="prog-bar"></i></div>
+   </div>
+   <div class="guide"><div class="face">🧑‍🏫</div>
+    <div class="bubble" id="guide-text">أهلاً بك!</div>
+   </div>
+  </div>
+  <div id="map"></div>
+ </section>
+
+ <!-- ===== الفيديوهات ===== -->
+ <section id="view-videos" class="hidden">
+  <div class="hero"><h1 style="font-size:42px">فيديوهات <span class="hl">الشرح</span> 🎬</h1>
+  <p>اضغط أي فيديو فيشتغل هنا في نفس الشاشة</p>
+   <div class="sections">
+    <button class="secbtn on" id="vbtn-sci" onclick="setSection('scientific')">🔬 القسم العلمي</button>
+    <button class="secbtn" id="vbtn-lit" onclick="setSection('literary')">📚 القسم الأدبي</button>
+   </div>
+  </div>
+  <div id="video-player"></div>
+  <div id="videos-list"></div>
+ </section>
+
+ <!-- ===== صفحة الدرس ===== -->
+ <section id="view-lesson" class="hidden lesson">
+  <button class="back" onclick="go('map')">→ العودة للخريطة</button>
+  <div class="crumbs" id="crumbs"></div>
+  <h1 id="l-title"></h1>
+  <div class="quick">
+   <button class="qbtn teal" onclick="document.getElementById('video-card').scrollIntoView({behavior:'smooth'})">▶ شاهد الفيديو</button>
+   <button class="qbtn yel" onclick="document.getElementById('bigquiz').scrollIntoView({behavior:'smooth'})">⚡ اختبر نفسك</button>
+   <span class="pill" id="l-stars" style="align-self:center">☆☆☆</span>
+  </div>
+  <div class="card" id="video-card">
+   <h2>🎬 فيديو الشرح</h2>
+   <div id="l-video"></div>
+  </div>
+  <div class="card">
+   <h2>📌 الدرس باختصار</h2>
+   <p id="l-summary" style="font-size:20px;font-weight:700;margin:0"></p>
+  </div>
+  <div class="card content">
+   <h2>📖 شرح الدرس</h2>
+   <div id="l-content"></div>
+   <div id="l-images"></div>
+  </div>
+  <button class="donebtn" id="done-btn" onclick="toggleDone()"></button>
+  <div class="bigquiz" id="bigquiz">
+   <span class="mission">المهمة الكبيرة ⚡</span>
+   <div class="bolt">⚡</div>
+   <h2>اختبر نفسك</h2>
+   <p style="font-weight:800;margin:0">جاهز؟ ادخل اختباراتك الحقيقية واجمع النقاط.</p>
+   <div class="pills"><span class="pill">+ نقاط</span><span class="pill">⭐ نجوم</span><span class="pill">🏆 تفوق</span></div>
+   <a class="qbtn yel" style="display:inline-block;text-decoration:none;font-size:21px;padding:14px 30px;margin:4px" target="_blank" rel="noopener" href="https://jalocity2025.github.io/tests/">الاختبارات الشهرية ←</a>
+   <a class="qbtn teal" style="display:inline-block;text-decoration:none;font-size:21px;padding:14px 30px;margin:4px" target="_blank" rel="noopener" href="https://jalocity2025.github.io/quiz-test">مراجعة الاختبارات المحلولة ←</a>
+   <div style="clear:both"></div>
+  </div>
+ </section>
+
+ <!-- ===== الاختبارات ===== -->
+ <section id="view-exams" class="hidden">
+  <div class="hero"><h1 style="font-size:42px">الاختبارات <span class="hl">والتدريب</span> ⚡</h1>
+  <p>اختباراتك الحقيقية والمحاكيات واللعبة، كلها في مكان واحد</p></div>
+  <a class="biglink yel" target="_blank" rel="noopener" href="https://jalocity2025.github.io/tests/">
+   <span class="ic">⚡</span><span><b>الاختبارات الشهرية</b><span>اختر اختبارك وادخل برقم الجلوس فقط</span></span><span class="arr">←</span></a>
+  <a class="biglink" target="_blank" rel="noopener" href="https://jalocity2025.github.io/quiz-test">
+   <span class="ic">✅</span><span><b>مراجعة الاختبارات المحلولة</b><span>راجع الأسئلة بإجاباتها بعد الاختبار</span></span><span class="arr">←</span></a>
+  <div id="exam-links"></div>
+  <h2 style="font-size:30px;font-weight:900;margin:26px 0 6px">🔔 إشعارات المنصة</h2>
+  <div id="notifs"></div>
+ </section>
+
+ <!-- ===== المذكرات ===== -->
+ <section id="view-memos" class="hidden">
+  <div class="hero"><h1 style="font-size:42px">المذكرات 📄</h1>
+  <p>مذكراتك الحقيقية جاهزة للفتح</p></div>
+  <div id="memos-list"></div>
+ </section>
+ <!-- ===== الأنشطة والتطبيقات ===== -->
+ <section id="view-activities" class="hidden">
+  <div class="hero"><h1 style="font-size:42px">الأنشطة <span class="hl">والتطبيقات</span> 🧩</h1>
+  <p>تطبيقات عملية من المنصة الأصلية — اضغط التطبيق فيفتح تمرينه</p></div>
+  <div id="activities-list"></div>
+ </section>
+</main>
+
+<footer>منصة تقنية المعلومات — ذاكر كأنك تلعب 🎮<br>نسخة عرض للطالب — الإضافة والتعديل من المنصة الأصلية</footer>
+
+<nav class="bottom">
+ <button id="nav-map" class="on" onclick="go('map')"><span class="ic">🗺️</span>الخريطة</button>
+ <button id="nav-videos" onclick="go('videos')"><span class="ic">🎬</span>الفيديوهات</button>
+ <button id="nav-exams" onclick="go('exams')"><span class="ic">⚡</span>الاختبارات</button>
+ <button id="nav-activities" onclick="go('activities')"><span class="ic">🧩</span>الأنشطة</button>
+ <button id="nav-memos" onclick="go('memos')"><span class="ic">📄</span>المذكرات</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+// قائمة فيديوهات الدروس (يوتيوب) — ملف بيانات بسيط، عدّليه متى شئتِ:
+// كل فيديو: عنوان الدرس + رقم الفيديو في يوتيوب (11 حرفاً).
+// لإضافة درس جديد: أضيفي سطراً { title: "...", id: "..." } في الفصل المناسب.
+const VIDEOS_FALLBACK = {
+  scientific: [
+    { chapter: "الفصل الأول: أمن المعلومات والجرائم الإلكترونية", lessons: [
+      { title: "الدرس الأول", id: "0AN8gjGjjuU" },
+      { title: "الدرس الثاني", id: "DQRiOSnonTk" },
+      { title: "الدرس الثالث", id: "HRBFTxfwyMo" },
+      { title: "الدرس الرابع", id: "SDSSQ6tt2I0" },
+    ]},
+    { chapter: "الفصل الثاني: الحكومة الإلكترونية", lessons: [
+      { title: "الدرس الأول", id: "l_wm7na4NWI" },
+      { title: "الدرس الثاني", id: "VqvrT_xte2k" },
+      { title: "الدرس الثالث", id: "g6liWWIEWu8" },
+    ]},
+    { chapter: "الفصل الثالث: القوانين والتشريعات والملكية الفكرية", lessons: [
+      { title: "الدرس الأول", id: "MzYZYHnhx9I" },
+      { title: "الدرس الثاني", id: "NCY950guQms" },
+    ]},
+    { chapter: "الفصل الرابع: فيجوال بيسك", lessons: [
+      { title: "الدرس الأول", id: "s8nmhRJgy3A" },
+      { title: "الدرس الثاني", id: "Vrxv7bEwt1Y" },
+    ]},
+    { chapter: "الفصل الخامس: المصفوفات", lessons: [
+      { title: "الدرس الأول", id: "9lC5qOm1M6E" },
+      { title: "الدرس الثاني", id: "UHvy0xOcHbg" },
+      { title: "الدرس الثالث", id: "DSPd4o_WxNM" },
+      { title: "الدرس الرابع", id: "F5JaBpcF9Uc" },
+    ]},
+    { chapter: "الفصل السادس: الإجراءات الفرعية والدوال", lessons: [
+      { title: "الدرس الأول", id: "42qqRpjGxQc" },
+      { title: "الدرس الثاني", id: "ELw3rmnFi6I" },
+      { title: "الدرس الثالث", id: "Caz2P2-hp_I" },
+      { title: "الدرس الرابع", id: "0QyS3LIlesU" },
+      { title: "الدرس الخامس", id: "4SJG-onWTcs" },
+    ]},
+    { chapter: "المراجعة النهائية", lessons: [
+      { title: "مراجعة أسئلة الامتحان — الجزء الأول", id: "E4TSTkdNZ6o" },
+      { title: "مراجعة أسئلة الامتحان — الجزء الثاني", id: "BWmXD1S41sg" },
+    ]},
+  ],
+  literary: [
+    { chapter: "الفصل الأول: أمن المعلومات والجرائم الإلكترونية", lessons: [
+      { title: "الدرس الأول", id: "0AN8gjGjjuU" },
+      { title: "الدرس الثاني", id: "DQRiOSnonTk" },
+      { title: "الدرس الثالث", id: "HRBFTxfwyMo" },
+      { title: "الدرس الرابع", id: "SDSSQ6tt2I0" },
+    ]},
+    { chapter: "الفصل الثاني: الحكومة الإلكترونية", lessons: [
+      { title: "الدرس الأول", id: "l_wm7na4NWI" },
+      { title: "الدرس الثاني", id: "VqvrT_xte2k" },
+      { title: "الدرس الثالث", id: "g6liWWIEWu8" },
+    ]},
+    { chapter: "الفصل الثالث: القوانين والتشريعات والملكية الفكرية", lessons: [
+      { title: "الدرس الأول", id: "MzYZYHnhx9I" },
+      { title: "الدرس الثاني", id: "MC-NQBwXgA4" },
+    ]},
+    { chapter: "الفصل الرابع: الوسائط المتعددة", lessons: [
+      { title: "الدرس الأول", id: "otfwc8iwt3c" },
+      { title: "الدرس الثاني", id: "RlbpgXqjdao" },
+    ]},
+    { chapter: "الفصل الخامس: برنامج PowerPoint", lessons: [
+      { title: "الدرس الأول", id: "kIUzkmeMAug" },
+      { title: "الدرس الثاني", id: "LvmkDbyXLaM" },
+      { title: "الدرس الثالث", id: "1y7ytH2X2WU" },
+    ]},
+    { chapter: "الفصل السادس: مؤثرات الحركة", lessons: [
+      { title: "الدرس الأول", id: "F5JaBpcF9Uc" },
+    ]},
+    { chapter: "المراجعة النهائية", lessons: [
+      { title: "مراجعة أسئلة الامتحان — الجزء الأول", id: "42qqRpjGxQc" },
+      { title: "مراجعة أسئلة الامتحان — الجزء الثاني", id: "ELw3rmnFi6I" },
+    ]},
+  ],
+};
+
+
+let VIDEOS=JSON.parse(JSON.stringify(VIDEOS_FALLBACK));
+const VIDEO_PAGES={scientific:"https://jalocity2025.github.io/test2026/avedios.html",literary:"https://jalocity2025.github.io/test2026/adby_vedios.html"};
+/* استخراج الفيديوهات حياً من صفحتي فيديوهات المنصة: عنوان فصل ثم أزرار openVideo */
+function parseVideoPage(html,sec){
+ const re=/class="chapter-title"[^>]*>([\s\S]*?)<\/div>|openVideo\('([A-Za-z0-9_-]{11})'\)[\s\S]*?<span>([\s\S]*?)<\/span>/g;
+ const groups=[];let cur=null,m;
+ const clean=x=>String(x||"").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();
+ while((m=re.exec(html))){
+  if(m[1]!==undefined){cur={chapter:clean(m[1]),lessons:[]};groups.push(cur)}
+  else if(cur&&m[2])cur.lessons.push({title:clean(m[3])||"فيديو",id:m[2]});
+ }
+ const fb=VIDEOS_FALLBACK[sec]||[];
+ groups.forEach(g=>{
+  const f=fb.find(x=>chapterOf(x.chapter)===chapterOf(g.chapter))||
+          fb.find(x=>/مراجعة/.test(x.chapter)&&/مراجعة/.test(g.chapter));
+  if(f){g.chapter=f.chapter;
+   g.lessons.forEach(v=>{const fv=f.lessons.find(x=>x.id===v.id);if(fv)v.title=fv.title})}
+ });
+ return groups.filter(g=>g.lessons.length);
+}
+async function loadLiveVideos(){
+ for(const sec of ["scientific","literary"]){
+  try{
+   const res=await fetch(VIDEO_PAGES[sec]);
+   if(!res.ok)continue;
+   const groups=parseVideoPage(await res.text(),sec);
+   const total=groups.reduce((a,g)=>a+g.lessons.length,0);
+   if(total>=5)VIDEOS[sec]=groups;
+  }catch(e){/* تبقى القائمة الاحتياطية */}
+ }
+ if(DATA){renderVideos()}
+}
+const FB_URL="https://lessons-65787-default-rtdb.firebaseio.com/platform.json";
+const IMG_BASE="https://jalocity2025.github.io/student-platform";
+const CH_NAMES=["الأول","الثاني","الثالث","الرابع","الخامس","السادس"];
+const CH_TITLES={
+ scientific:{"الأول":"الفصل الأول: أمن المعلومات والجرائم الإلكترونية","الثاني":"الفصل الثاني: الحكومة الإلكترونية","الثالث":"الفصل الثالث: القوانين والتشريعات والملكية الفكرية","الرابع":"الفصل الرابع: لغة Visual Basic","الخامس":"الفصل الخامس: المصفوفات","السادس":"الفصل السادس: الإجراءات الفرعية والدوال الجاهزة"},
+ literary:{"الأول":"الفصل الأول: أمن المعلومات والجرائم الإلكترونية","الثاني":"الفصل الثاني: الحكومة الإلكترونية","الثالث":"الفصل الثالث: قوانين التعاملات الإلكترونية والملكية الفكرية","الرابع":"الفصل الرابع: الوسائط المتعددة","الخامس":"الفصل الخامس: برنامج PowerPoint","السادس":"الفصل السادس: مؤثرات الحركة"}};
+const SEC_NAME={scientific:"القسم العلمي",literary:"القسم الأدبي"};
+let section="scientific",DATA=null,current=null,view="map";
+let prog={};try{prog=JSON.parse(localStorage.getItem("map-prog-v2")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("map-prog-v2",JSON.stringify(prog))}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function stars(n){return "★".repeat(n)+"☆".repeat(3-n)}
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2800)}
+function totalPoints(){return Object.values(prog).reduce((a,b)=>a+b*10,0)}
+function renderPoints(){document.getElementById("points").textContent="⭐ "+totalPoints()+" نقطة"}
+function isPub(v){return v===true||(typeof v==="string"&&v.toLowerCase()==="true")}
+function safeUrl(u){return (typeof u==="string"&&/^https?:\/\//i.test(u))?u:""}
+function ytId(u){if(!u)return "";const m=String(u).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);return m?m[1]:""}
+function chapterOf(title){
+ const m=String(title||"").match(/الفصل\s+(الأول|الثاني|الثالث|الرابع|الخامس|السادس)/);
+ return m?m[1]:null;
+}
+function cleanTitle(title){
+ return String(title||"").replace(/^\s*الفصل\s+(الأول|الثاني|الثالث|الرابع|الخامس|السادس)\s*[:：]?\s*/,"").trim()||String(title||"");
+}
+/* تجميع الدروس المنشورة في فصول: بادئة العنوان أولاً، وما بلا بادئة يتبع سياقه بالترتيب */
+function buildUnits(sec){
+ const lessons=Object.values(DATA.lessons||{})
+  .filter(l=>l&&l.sectionId===sec&&isPub(l.isPublished))
+  .sort((a,b)=>(a.order||999)-(b.order||999));
+ let cur=sec==="scientific"?"الرابع":"الأول";
+ const units=[];const byCh={};
+ lessons.forEach(l=>{
+  const ch=chapterOf(l.title);if(ch)cur=ch;
+  l._ch=cur;
+  if(!byCh[cur]){byCh[cur]={ch:cur,title:CH_TITLES[sec][cur]||("الفصل "+cur),lessons:[]};units.push(byCh[cur])}
+  byCh[cur].lessons.push(l);
+ });
+ units.sort((a,b)=>CH_NAMES.indexOf(a.ch)-CH_NAMES.indexOf(b.ch));
+ return units;
+}
+function allLessons(sec){return buildUnits(sec).reduce((a,u)=>a.concat(u.lessons),[])}
+function renderMap(){
+ const units=buildUnits(section);
+ let html="",done=0,all=0,firstOpen=true;
+ units.forEach((u,ui)=>{
+  html+='<div class="unit"><div class="unithead"><span class="uchip">الفصل '+esc(u.ch)+'</span><h2>'+esc(u.title.replace(/^الفصل\s+\S+\s*[:：]\s*/,""))+'</h2><span class="cnt">'+u.lessons.length+' محطات</span></div><div class="map">';
+  u.lessons.forEach((l,li)=>{
+   all++;const st=prog[l.id]||0;if(st>0)done++;
+   const side=li%3===0?"r":(li%3===2?"l":"");
+   if(li>0){const prev=(li-1)%3;html+='<div class="connector '+(prev===0?"r":prev===2?"l":(li%3===0?"r":"l"))+'"></div>'}
+   let tag;
+   if(st>0)tag='<span class="tag">أنجزتها ✓</span>';
+   else if(firstOpen){tag='<span class="tag start">ابدأ هنا 👈</span>';firstOpen=false}
+   else tag='<span class="tag">🎬 فيديو + شرح</span>';
+   html+='<div class="station '+side+'">'+tag+
+    '<button class="node'+(st>0?" done":"")+'" onclick="openLesson(\''+esc(l.id)+'\')" aria-label="'+esc(cleanTitle(l.title))+'">'+
+    (st>0?'<span class="tick">✓</span>':"")+(li+1)+'</button>'+
+    '<button class="sname" onclick="openLesson(\''+esc(l.id)+'\')">'+esc(cleanTitle(l.title))+'</button>'+
+    '<div class="sstars">'+(st>0?stars(st):"")+'</div></div>';
+  });
+  html+='<div class="finish"><span class="cup">🏆</span>نهاية الفصل '+esc(u.ch)+'</div></div></div>';
+ });
+ if(!units.length)html='<div class="note">لا توجد دروس منشورة في هذا القسم بعد.</div>';
+ document.getElementById("map").innerHTML=html;
+ document.getElementById("prog-label").textContent="تقدمك في "+SEC_NAME[section];
+ document.getElementById("prog-num").textContent=done+" من "+all+" محطة";
+ document.getElementById("prog-bar").style.width=(all?Math.round(done/all*100):0)+"%";
+ document.getElementById("guide-text").textContent=done===0?
+  "أهلاً بك في "+SEC_NAME[section]+"! عندك "+all+" محطة. ابدأ من «ابدأ هنا» وامشِ في الطريق محطة محطة حتى الكأس 🏆":
+  "أحسنت! أنجزت "+done+" من "+all+" محطة في "+SEC_NAME[section]+". كمّل الطريق إلى الكأس 🏆";
+ document.getElementById("cnt-sci").textContent=allLessons("scientific").length+" درساً منشوراً";
+ document.getElementById("cnt-lit").textContent=allLessons("literary").length+" درساً منشوراً";
+ renderPoints();
+}
+function chapterVideos(sec,ch){
+ const g=(VIDEOS[sec]||[]).find(x=>chapterOf(x.chapter)===ch);
+ return g?g.lessons:[];
+}
+function embedHtml(id,title){
+ return '<iframe class="vframe" src="https://www.youtube.com/embed/'+id+'" title="'+esc(title||"فيديو الدرس")+'" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+}
+function playIn(elId,id,title,btn){
+ document.getElementById(elId).innerHTML=embedHtml(id,title);
+ if(btn){btn.parentElement.querySelectorAll(".vbtn").forEach(b=>b.classList.remove("on"));btn.classList.add("on")}
+ document.getElementById(elId).scrollIntoView({behavior:"smooth",block:"center"});
+}
+function renderVideos(){
+ const groups=VIDEOS[section]||[];
+ let html="";
+ groups.forEach(g=>{
+  html+='<div class="unit"><div class="unithead"><h2>'+esc(g.chapter)+'</h2><span class="cnt">'+g.lessons.length+' فيديو</span></div><div style="padding:16px">';
+  g.lessons.forEach(v=>{
+   html+='<button class="listrow" onclick="playIn(\'video-player\',\''+v.id+'\',\''+esc(g.chapter+" — "+v.title)+'\')"><span class="n">▶</span>'+esc(v.title)+'<span class="st">🎬</span></button>';
+  });
+  html+="</div></div>";
+ });
+ document.getElementById("videos-list").innerHTML=html;
+}
+function isCodeLine(line){
+ const t=line.trim();if(!t)return false;
+ const latin=(t.match(/[A-Za-z]/g)||[]).length,arab=(t.match(/[\u0600-\u06FF]/g)||[]).length;
+ if(t.includes("|")&&latin>arab)return true;
+ if(latin>=3&&arab===0)return true;
+ if(/^(Private|Public|Dim|End|If|Else|End If|For|Next|Do|Loop|While|Wend|Sub|Function|MsgBox|Print|Const|Select|Case)\b/i.test(t))return true;
+ if(latin>arab*2&&/[=()]/.test(t))return true;
+ return false;
+}
+function formatContent(content){
+ const lines=String(content||"").split(/\r?\n/);
+ let html="",codeBuf=[];
+ function flush(){if(codeBuf.length){html+='<div class="code">'+esc(codeBuf.join("\n"))+"</div>";codeBuf=[]}}
+ lines.forEach(raw=>{
+  const t=raw.trim();
+  if(!t){flush();return}
+  if(isCodeLine(t)){codeBuf.push(t);return}
+  flush();
+  if(t.length<=48&&!/[.،؛]$/.test(t)&&!/^\d+\s*[.)-]/.test(t))html+='<div class="subhead">'+esc(t)+"</div>";
+  else html+="<p>"+esc(t)+"</p>";
+ });
+ flush();
+ return html||"<p>لا يوجد شرح مكتوب لهذا الدرس بعد.</p>";
+}
+function summaryOf(content){
+ const lines=String(content||"").split(/\r?\n/).map(s=>s.trim()).filter(s=>s.length>25&&!isCodeLine(s));
+ let s=lines.slice(0,2).join(" ");
+ if(s.length>260)s=s.slice(0,260)+"…";
+ return s||"افتح شرح الدرس بالأسفل، وشاهد الفيديو أولاً.";
+}
+function openLesson(id){
+ const l=Object.values(DATA.lessons||{}).find(x=>x.id===id);
+ if(!l)return;
+ current=l;
+ const ch=l._ch||chapterOf(l.title)||"";
+ document.getElementById("crumbs").innerHTML="🗺️ الخريطة / "+SEC_NAME[section]+" / <b>"+esc(CH_TITLES[section][ch]||("الفصل "+ch))+"</b>";
+ document.getElementById("l-title").textContent=cleanTitle(l.title);
+ document.getElementById("l-summary").textContent=summaryOf(l.content);
+ document.getElementById("l-content").innerHTML=formatContent(l.content);
+ const imgs=(l.infographicImages||[]).filter(Boolean);
+ document.getElementById("l-images").innerHTML=imgs.map(p=>{
+  const src=/^https?:\/\//i.test(p)?p:IMG_BASE+encodeURI(p.startsWith("/")?p:"/"+p);
+  return '<img class="lessonimg" loading="lazy" alt="صورة توضيحية للدرس" src="'+esc(src)+'" onerror="this.style.display=\'none\'">';
+ }).join("");
+ /* الفيديو: فيديو الدرس نفسه إن وجد، وإلا فيديوهات فصله */
+ const vid=ytId(l.videoUrl);
+ const vbox=document.getElementById("l-video");
+ if(vid){vbox.innerHTML=embedHtml(vid,cleanTitle(l.title))}
+ else{
+  const vids=chapterVideos(section,ch);
+  if(vids.length){
+   vbox.innerHTML='<div id="l-player"><div class="video"><div><div class="vt">🎬 فيديوهات الفصل '+esc(ch)+'</div><div class="vs">اختر فيديو فيشتغل هنا مباشرة</div></div></div></div>'+
+    '<div class="vbtns">'+vids.map(v=>'<button class="vbtn" onclick="playIn(\'l-player\',\''+v.id+'\',\''+esc(v.title)+'\',this)">▶ '+esc(v.title)+"</button>").join("")+"</div>";
+  }else vbox.innerHTML='<p style="font-size:20px;font-weight:800">لا يوجد فيديو مربوط بهذا الدرس بعد، والشرح المكتوب بالأسفل كامل.</p>';
+ }
+ updateDoneBtn();
+ show("view-lesson");
+}
+function updateDoneBtn(){
+ const st=prog[current.id]||0;
+ document.getElementById("l-stars").textContent=st>0?stars(st)+" أنجزته!":"☆☆☆ حتى ٣ نجوم";
+ const b=document.getElementById("done-btn");
+ b.className="donebtn"+(st>0?" isdone":"");
+ b.textContent=st>0?"✓ أنجزت هذا الدرس — اضغط للإلغاء":"أنهيت الدرس ✓ وخذ نجومك ⭐⭐⭐";
+}
+function toggleDone(){
+ if(prog[current.id]){delete prog[current.id];toast("أُلغي إنجاز الدرس")}
+ else{prog[current.id]=3;toast("🎉 أحسنت! +30 نقطة و٣ نجوم")}
+ save();updateDoneBtn();renderPoints();
+}
+function renderExams(){
+ const notifs=Object.values(DATA.notifications||{})
+  .sort((a,b)=>String(b.publishedDate||"").localeCompare(String(a.publishedDate||"")));
+ const links=notifs.filter(n=>safeUrl(n.linkUrl));
+ document.getElementById("exam-links").innerHTML=links.map(n=>{
+  const ic=/باوربوينت|PowerPoint/i.test(n.title)?"📊":/لعبة|مراجعة|مراجعه/i.test(n.title)?"🎮":"🖥️";
+  return '<a class="biglink" target="_blank" rel="noopener" href="'+esc(safeUrl(n.linkUrl))+'"><span class="ic">'+ic+'</span><span><b>'+esc(n.title)+'</b><span>'+esc(n.body||"")+'</span></span><span class="arr">←</span></a>';
+ }).join("");
+ document.getElementById("notifs").innerHTML=notifs.length?notifs.map(n=>
+  '<div class="notif"><b>🔔 '+esc(n.title)+'</b><p>'+esc(n.body||"")+'</p>'+
+  (safeUrl(n.linkUrl)?'<a target="_blank" rel="noopener" href="'+esc(safeUrl(n.linkUrl))+'">افتح الرابط ←</a>':"")+"</div>").join("")
+  :'<div class="note">لا توجد إشعارات الآن.</div>';
+}
+function renderMemos(){
+ const sums=Object.values(DATA.summaries||{}).filter(s=>isPub(s.isPublished)&&safeUrl(s.fileUrl));
+ document.getElementById("memos-list").innerHTML=sums.length?sums.map(s=>
+  '<a class="biglink" target="_blank" rel="noopener" href="'+esc(safeUrl(s.fileUrl))+'"><span class="ic">📄</span><span><b>'+esc(s.title)+'</b><span>'+esc(SEC_NAME[s.sectionId]||"")+(s.description?" — "+esc(s.description):"")+'</span></span><span class="arr">←</span></a>').join("")
+  :'<div class="note">لا توجد مذكرات منشورة الآن.</div>';
+}
+function searchLessons(q){
+ const box=document.getElementById("search-results");
+ q=String(q||"").trim();
+ if(!DATA||q.length<2){box.innerHTML="";return}
+ const hits=[];
+ ["scientific","literary"].forEach(sec=>{
+  allLessons(sec).forEach(l=>{
+   if(cleanTitle(l.title).includes(q)||String(l.title).includes(q))hits.push({sec,l});
+  });
+ });
+ box.innerHTML=hits.length?hits.slice(0,12).map(h=>
+  '<button class="listrow" onclick="openFromSearch(\''+h.sec+'\',\''+esc(h.l.id)+'\')"><span class="n">📖</span>'+esc(cleanTitle(h.l.title))+'<span class="st">'+esc(SEC_NAME[h.sec])+'</span></button>').join("")
+  :'<div class="note">لا يوجد درس بهذا الاسم. جرّب كلمة أخرى.</div>';
+}
+function openFromSearch(sec,id){setSection(sec);openLesson(id)}
+function renderActivities(){
+ const projs=Object.values(DATA.schoolProjects||{}).filter(p=>isPub(p.isPublished));
+ const acts=Object.values(DATA.schoolActivities||{}).filter(a=>isPub(a.isPublished));
+ let html="";
+ ["scientific","literary"].forEach(sec=>{
+  const list=projs.filter(p=>p.sectionId===sec);
+  if(!list.length)return;
+  html+='<div class="actsec">'+(sec==="scientific"?"🔬":"📚")+" تطبيقات "+SEC_NAME[sec]+"</div>";
+  html+=list.map(p=>'<details class="act"><summary>🧩 '+esc(p.title)+'</summary><div class="body">'+esc(p.instructions||"")+"</div></details>").join("");
+ });
+ const other=projs.filter(p=>p.sectionId!=="scientific"&&p.sectionId!=="literary");
+ if(other.length)html+='<div class="actsec">🧩 تطبيقات أخرى</div>'+other.map(p=>'<details class="act"><summary>🧩 '+esc(p.title)+'</summary><div class="body">'+esc(p.instructions||"")+"</div></details>").join("");
+ if(acts.length){
+  html+='<div class="actsec">🏫 أنشطة المدرسة</div>';
+  html+=acts.map(a=>'<div class="notif"><b>🏫 '+esc(a.title)+'</b><p>'+esc(a.shortDescription||a.description||"")+"</p></div>").join("");
+ }
+ document.getElementById("activities-list").innerHTML=html||'<div class="note">لا توجد أنشطة منشورة الآن.</div>';
+}
+function setSection(s){
+ section=s;
+ document.getElementById("btn-sci").classList.toggle("on",s==="scientific");
+ document.getElementById("btn-lit").classList.toggle("on",s==="literary");
+ document.getElementById("vbtn-sci").classList.toggle("on",s==="scientific");
+ document.getElementById("vbtn-lit").classList.toggle("on",s==="literary");
+ if(DATA){renderMap();renderVideos()}
+}
+function show(id){
+ ["view-loading","view-error","view-map","view-videos","view-lesson","view-exams","view-memos","view-activities"]
+  .forEach(v=>document.getElementById(v).classList.toggle("hidden",v!==id));
+ window.scrollTo({top:0});
+}
+function go(where){
+ view=where;
+ ["map","videos","exams","activities","memos"].forEach(n=>document.getElementById("nav-"+n).classList.toggle("on",n===where));
+ if(!DATA){show("view-loading");return}
+ if(where==="map"){renderMap();show("view-map")}
+ else if(where==="videos"){renderVideos();show("view-videos")}
+ else if(where==="exams"){renderExams();show("view-exams")}
+ else if(where==="activities"){renderActivities();show("view-activities")}
+ else{renderMemos();show("view-memos")}
+}
+async function loadData(){
+ show("view-loading");
+ try{
+  const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),20000);
+  const res=await fetch(FB_URL,{signal:ctl.signal});clearTimeout(timer);
+  if(!res.ok)throw new Error(res.status);
+  DATA=await res.json();
+  if(!DATA||!DATA.lessons)throw new Error("empty");
+  renderMap();renderVideos();renderExams();renderMemos();renderActivities();renderPoints();loadLiveVideos();
+  go(view==="map"?"map":view);
+ }catch(e){show("view-error")}
+}
+loadData();
+
+</script>
+</body>
+</html>
